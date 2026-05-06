@@ -1,26 +1,110 @@
 @import "tailwindcss";
 
+@theme {
+  --color-canvas: #f3f0ee;
+  --color-canvas-lifted: #fcfbfa;
+  --color-canvas-deeper: #e8e2da;
+  --color-ink: #141413;
+  --color-ink-soft: #262627;
+  --color-slate: #696969;
+  --color-granite: #555555;
+  --color-dust: #d1cdc7;
+  --color-bone: #f4f4f4;
+  --color-signal: #cf4500;
+  --color-signal-light: #f37338;
+  --color-clay: #9a3a0a;
+  --color-link: #3860be;
+
+  --radius-button: 20px;
+  --radius-chip: 24px;
+  --radius-card: 40px;
+  --radius-pill: 999px;
+
+  --font-sans:
+    var(--font-sofia-sans), "Sofia Sans", "MarkForMC", system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, "SF Mono", Menlo,
+    Consolas, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-signal-light);
+}
+
+.shadow-halo {
+  box-shadow: rgba(0, 0, 0, 0.08) 0 24px 48px 0;
+}
+
+.shadow-halo-soft {
+  box-shadow: rgba(0, 0, 0, 0.04) 0 4px 24px 0;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input::placeholder {
+  color: var(--color-dust);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
